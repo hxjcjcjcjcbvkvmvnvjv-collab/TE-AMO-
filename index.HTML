@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Lluvia de Te Amo 💗</title>
+<style>
+html,body{
+margin:0;
+padding:0;
+overflow:hidden;
+background:#0a0a0f;
+font-family:'Segoe UI',sans-serif;
+height:100%;
+}
+
+/* TEXTO CENTRAL */
+.centro{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:4em;
+color:#ff2e88;
+text-shadow:
+0 0 10px #ff2e88,
+0 0 20px #ff2e88,
+0 0 40px #ff4fa3,
+0 0 80px #ff4fa3;
+z-index:10;
+animation: latido 1.5s infinite alternate;
+}
+
+/* LLUVIA */
+.canvas{
+position:absolute;
+top:0;
+left:0;
+}
+
+/* EXPLOSIÓN */
+.explosion{
+position:absolute;
+color:#ff4fa3;
+font-weight:bold;
+pointer-events:none;
+animation: subir 2s forwards;
+text-shadow:0 0 10px #ff4fa3;
+}
+
+@keyframes latido{
+from{ transform:translate(-50%,-50%) scale(1); }
+to{ transform:translate(-50%,-50%) scale(1.1); }
+}
+
+@keyframes subir{
+0%{
+opacity:1;
+transform:translateY(0) scale(1);
+}
+100%{
+opacity:0;
+transform:translateY(-150px) scale(1.5);
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="centro">Te amo 💗</div>
+<canvas class="canvas"></canvas>
+
+<script>
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const fontSize = 18;
+const columns = canvas.width / fontSize;
+const drops = [];
+
+for(let i=0;i<columns;i++){
+drops[i]=1;
+}
+
+function draw(){
+ctx.fillStyle="rgba(10,10,15,0.15)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="#ff4fa3";
+ctx.font=fontSize+"px Segoe UI";
+
+for(let i=0;i<drops.length;i++){
+ctx.fillText("Te amo", i*fontSize, drops[i]*fontSize);
+
+if(drops[i]*fontSize > canvas.height && Math.random()>0.975){
+drops[i]=0;
+}
+
+drops[i]++;
+}
+}
+
+setInterval(draw,33);
+
+/* EXPLOSIÓN AL TOCAR */
+function explosion(x,y){
+for(let i=0;i<25;i++){
+const span=document.createElement("span");
+span.className="explosion";
+span.innerText="Te amo 💗";
+span.style.left=(x-50+Math.random()*100)+"px";
+span.style.top=(y-20+Math.random()*40)+"px";
+span.style.fontSize=(12+Math.random()*20)+"px";
+document.body.appendChild(span);
+
+setTimeout(()=>span.remove(),2000);
+}
+}
+
+document.addEventListener("click",e=>{
+explosion(e.clientX,e.clientY);
+});
+
+document.addEventListener("touchstart",e=>{
+const touch=e.touches[0];
+explosion(touch.clientX,touch.clientY);
+});
+</script>
+
+</body>
+</html>
